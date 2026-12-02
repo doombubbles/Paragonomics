@@ -59,9 +59,7 @@ internal static class TowerSelectionMenu_UpdateParagon
                     Height = title.rect.height,
                     Width = title.rect.width + 50
                 }, VanillaSprites.ParagonBtnLong,
-                new Action(() => ParagonomicsMod.InvestBtnPressed(
-                    __instance.selectedTower.tower.GetTowerBehavior<ParagonTower>()
-                )));
+                new Action(() => ParagonomicsMod.InvestBtnPressed(__instance.selectedTower)));
             button.SetParent(title.parent);
 
             title.SetParent(button.transform);

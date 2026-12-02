@@ -2,8 +2,8 @@ namespace Paragonomics;
 
 public static class ModHelperData
 {
-    public const string WorksOnVersion = "57.4";
-    public const string Version = "1.0.8";
+    public const string WorksOnVersion = "58.0";
+    public const string Version = "1.0.9";
     public const string Name = "Paragonomics";
 
     public const string Description =

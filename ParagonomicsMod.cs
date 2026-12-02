@@ -9,6 +9,7 @@ using Il2CppAssets.Scripts.Models.Towers.Upgrades;
 using Il2CppAssets.Scripts.Simulation.Towers;
 using Il2CppAssets.Scripts.Simulation.Towers.Behaviors;
 using Il2CppAssets.Scripts.Unity;
+using Il2CppAssets.Scripts.Unity.Bridge;
 using Il2CppAssets.Scripts.Unity.UI_New.InGame;
 using Il2CppAssets.Scripts.Unity.UI_New.InGame.TowerSelectionMenu;
 using Il2CppAssets.Scripts.Unity.UI_New.Popups;
@@ -83,9 +84,10 @@ public class ParagonomicsMod : BloonsTD6Mod
         return false;
     }
 
-    public static void InvestBtnPressed(ParagonTower paragon, Action<double>? okCallback = null,
+    public static void InvestBtnPressed(TowerToSimulation tts, Action<double>? okCallback = null,
         Action? cancelCallback = null)
     {
+        var paragon = tts.tower.GetTowerBehavior<ParagonTower>();
         if (!HasEnoughToShowPopup(paragon.tower)) return;
 
         StartPopup();
@@ -109,7 +111,9 @@ public class ParagonomicsMod : BloonsTD6Mod
             Popup.TransitionAnim.Scale,
             (int) InGame.Bridge.GetCash(),
             int.MaxValue,
-            0));
+            0,
+            tts,
+            false));
     }
 
     public static void NegativeParagonPopup(TowerSelectionMenu tsm, int index)
@@ -145,7 +149,9 @@ public class ParagonomicsMod : BloonsTD6Mod
             Popup.TransitionAnim.Scale,
             (int) InGame.Bridge.GetCash() - minCost,
             upgrade.cost,
-            minCost
+            minCost,
+            tsm.selectedTower,
+            false
         ));
     }
 
@@ -228,6 +234,8 @@ public class ParagonomicsMod : BloonsTD6Mod
 
     public static void OnDegreeChanged(ParagonTower paragon)
     {
+        paragon.degree = -1;
+        paragon.displayDegree = -1;
         paragon.UpdateDegree();
         paragon.PlayParagonUpgradeSound();
         paragon.Finish();
